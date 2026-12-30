@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luca Lucchina, ML engineer and data scientist</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef1ec;--card:#fff;--ink:#17241d;--soft:#4d5e54;--line:#c5d0c7;--board:#2f6b4a;--on:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111915;--card:#19241e;--ink:#e6ece7;--soft:#a3b2a8;--line:#31423a;--board:#7cc29a;--on:#0d1a12}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1.08rem/1.65 'Source Serif 4',Georgia,serif}
+header,main{max-width:62rem;margin:auto;padding:1rem 1.25rem}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+header a{margin-right:1.1rem;color:var(--ink);text-decoration:none;font-family:'Bricolage Grotesque',sans-serif}
+header a[aria-current]{border-bottom:3px solid var(--board)}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;margin:0 0 .8rem}
+h1{font-size:clamp(2.6rem,8vw,4.8rem);font-weight:800}h2{font-size:2.3rem}
+section{display:none;padding:2rem 0}section.on{display:block;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){section.on{animation:none}}
+.hero,.grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));align-items:center}.grid{align-items:start}
+.photo{width:min(100%,19rem);aspect-ratio:1;justify-self:center;border-radius:50%;border:10px solid var(--board);display:grid;place-items:center;overflow:hidden;font:800 4rem 'Bricolage Grotesque',sans-serif}
+.photo img{width:100%;height:100%;object-fit:cover;grid-area:1/1}.photo span{grid-area:1/1}
+a{color:var(--board)}
+.btn{display:inline-block;background:var(--board);color:var(--on);border:2px solid var(--board);border-radius:6px;padding:.45rem 1rem;margin:.3rem .5rem .3rem 0;font:inherit;text-decoration:none;cursor:pointer}
+.ghost,.filter{background:none;color:var(--ink)}.filter[aria-pressed=true]{background:var(--board);color:var(--on)}
+article,.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.3rem;transition:transform .2s}
+article:hover{transform:translateY(-4px)}article img{max-width:100%;border-radius:6px}
+summary{cursor:pointer;color:var(--board)}.soft{color:var(--soft)}
+</style></head><body>
+<header><strong>Luca Lucchina</strong><nav><a href="#home">Home</a><a href="#about">About me</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav></header>
+<main>
+
+<section id="home"><div class="hero"><div>
+<p class="soft">Welcome to my page</p>
+<h1>Hi, I’m Luca.</h1>
+<p>I like taking a new idea, turning it into a working system, and then checking honestly whether it works. I build with machine learning and LLM agents, and I’m looking for my next role.</p>
+<a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="#about">Get to know me</a></div>
+<div class="photo"><span>LL</span><img src="https://github.com/lucchinaluca.png" alt="Luca Lucchina" onerror="this.remove()"></div></div></section>
+
+<section id="about"><h2>About me</h2>
+<p>I’m a French, Italian and Swiss citizen, now based in Bath. I finished an MSc in Artificial Intelligence at the University of Bath, after a BSc in Data Science and AI at SUPSI in Lugano.</p>
+<p>What drives me is learning. I’m most interested in AI that is grounded in real tools and data: a forecaster a language model can query, or a chess coach whose advice is checked against an engine.</p>
+<p>Away from the keyboard I play chess online, which is how Chess Coach started. I have also worked as a basketball assistant coach and an academic tutor, where I learned to explain difficult things clearly.</p>
+<h3>My path</h3>
+<div class="grid">
+<div class="box"><strong>2025 to 2026</strong><br>MSc AI for Engineering and Design, University of Bath (Merit)</div>
+<div class="box"><strong>2022 to 2025</strong><br>BSc Data Science and AI, SUPSI, Lugano</div>
+<div class="box"><strong>2022</strong><br>Intern at the IDSIA AI institute: automated exam question generation and translation</div></div>
+<h3 style="margin-top:2rem">What I work with</h3>
+<p>Python, SQL, PyTorch, TensorFlow, Hugging Face, GNNs, reinforcement learning, MCP, RAG, Ollama, vLLM, Docker, Git and Linux.</p></section>
+
+<section id="projects"><h2>Projects</h2>
+<h3>Independent projects</h3>
+<div class="grid">
+<article><h3>Chess Coach</h3><img src="https://raw.githubusercontent.com/lucchinaluca/chess_coach/HEAD/docs/media/demo.png" alt="Chess Coach report">
+<p>Stockfish finds my biggest mistakes and a language model explains the pattern.</p>
+<details><summary>How it works</summary><p>The writer can be Gemini, a local model or none. Every move the model mentions is checked against the engine’s output.</p></details>
+<a class="btn" href="https://move-mentor.streamlit.app/">Live demo</a><a class="btn ghost" href="https://github.com/lucchinaluca/chess_coach">Code</a></article>
+</div>
+<h3 style="margin-top:2rem">University projects</h3>
+<div class="grid">
+<article><h3>Air pollution forecasting</h3><p>Predicting PM2.5 in Bath 24 hours ahead (MSc thesis).</p>
+<details><summary>Results</summary><p>About 34% lower error than a seasonal-naive baseline on unseen January 2025 data. A local model queries it through MCP. A traffic graph network did not help, and I reported that.</p></details>
+<a class="btn ghost" href="https://github.com/lucchinaluca/Pollution-forecasting-thesis-with-MCP">Code</a></article>
+<article><h3>Cyberattack classification</h3><p>Learning from about a million unlabelled honeypot events (BSc thesis).</p>
+<details><summary>Results</summary><p>0.94 accuracy and 0.77 macro F1 on six classes of the CIC-IDS 2017 benchmark. Labels transferred only partly to the real data.</p></details>
+<a class="btn ghost" href="https://github.com/lucchinaluca/Pseudo-labeling-of-cyber-attacks-thesis">Code</a></article>
+<article><h3>Blood-brain barrier prediction</h3><p>Graph neural networks (GCN, GAT, GIN) on molecular data.</p>
+<a class="btn ghost" href="https://github.com/lucchinaluca/Blood-Brain-Barrier-Final-Project-">Code</a></article>
+<article><h3>LLM-driven robot arm</h3><p>A fine-tuned LLM turns task instructions into FANUC arm trajectories.</p>
+<details><summary>How it works</summary><p>Computer vision locates targets, and reinforcement learning is trained in a MuJoCo model of the arm.</p></details></article>
+</div></section>
+
+<section id="contact"><h2>Let’s talk</h2>
+<p>I’m available immediately for ML engineer, data scientist and LLM/agent engineer roles. My UK Graduate visa application is in progress, and I need no sponsorship.</p>
+<a class="btn" href="mailto:lucchinaluca@gmail.com">Email me</a><button class="btn ghost" id="copy">Copy email address</button>
+<p><a href="https://www.linkedin.com/in/luca-l-754537134/">LinkedIn</a> · <a href="https://github.com/lucchinaluca">GitHub</a></p>
+<p class="soft">lucchinaluca@gmail.com</p>
+<div id="booking" hidden><h3 style="margin-top:2rem">Book a meeting</h3>
+<p>Pick a time for a short chat.</p>
+<iframe title="Booking calendar" loading="lazy" style="width:100%;height:650px;border:1px solid var(--line);border-radius:10px"></iframe>
+<p><a target="_blank" rel="noopener">Open the calendar in a new tab</a></p></div>
+</section>
+</main>
+<script>
+const pages=[...document.querySelectorAll("section")];
+function show(){const id=pages.some(p=>"#"+p.id===location.hash)?location.hash:"#home";
+pages.forEach(p=>p.classList.toggle("on","#"+p.id===id));
+document.querySelectorAll("header a").forEach(a=>a.getAttribute("href")===id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));scrollTo(0,0)}
+addEventListener("hashchange",show);show();
+const BOOKING_URL = "https://cal.com/luca-lucchina-2957pn/15min";
+if (BOOKING_URL) { booking.hidden = false; booking.querySelector("iframe").src = BOOKING_URL; booking.querySelector("a").href = BOOKING_URL; }
+copy.onclick=()=>navigator.clipboard.writeText("lucchinaluca@gmail.com").then(()=>copy.textContent="Copied");
+</script></body></html>
