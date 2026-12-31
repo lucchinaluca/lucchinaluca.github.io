@@ -23,21 +23,29 @@ a{color:var(--board)}
 article,.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.3rem;transition:transform .2s}
 article:hover{transform:translateY(-4px)}article img{max-width:100%;border-radius:6px}
 summary{cursor:pointer;color:var(--board)}.soft{color:var(--soft)}
+.case{margin-bottom:1.5rem}.case img{display:block;margin-bottom:1rem}
+.puzzle{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));align-items:center;margin-top:2.5rem}#board{width:100%;max-width:24rem;justify-self:center}
 </style></head><body>
 <header><strong>Luca Lucchina</strong><nav><a href="#home">Home</a><a href="#about">About me</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav></header>
 <main>
 
 <section id="home"><div class="hero"><div>
 <p class="soft">Welcome to my page</p>
-<h1>Hi, I’m Luca.</h1>
-<p>I like taking a new idea, turning it into a working system, and then checking honestly whether it works. I build with machine learning and LLM agents, and I’m looking for my next role.</p>
+<h1>Hi, I’m Luca. I turn messy data into systems you can check.</h1>
+<p>MSc AI graduate from Bath. I work across forecasting, machine learning and LLM agents, from raw data to a working tool, and I report what failed as well as what worked. I’m looking for an ML engineer, data scientist or LLM engineer role.</p>
 <a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="#about">Get to know me</a></div>
-<div class="photo"><span>LL</span><img src="https://github.com/lucchinaluca.png" alt="Luca Lucchina" onerror="this.remove()"></div></div></section>
+<div class="photo"><span>LL</span><img src="https://github.com/lucchinaluca.png" alt="Luca Lucchina" onerror="this.remove()"></div></div>
+<h3 style="margin-top:2.5rem">What I do</h3>
+<div class="grid">
+<div class="box"><h3>Forecasting</h3><p>MSc thesis: PM2.5 in Bath, 24 hours ahead, with about 34% lower error than a seasonal-naive baseline.</p></div>
+<div class="box"><h3>Learning with few labels</h3><p>BSc thesis: detecting cyberattacks in unlabelled honeypot traffic.</p></div>
+<div class="box"><h3>LLMs and agents</h3><p>Models connected to real tools: an MCP forecasting server, Chess Coach and robot arm control.</p></div></div>
+</section>
 
 <section id="about"><h2>About me</h2>
-<p>I’m a French, Italian and Swiss citizen, now based in Bath. I finished an MSc in Artificial Intelligence at the University of Bath, after a BSc in Data Science and AI at SUPSI in Lugano.</p>
-<p>What drives me is learning. I’m most interested in AI that is grounded in real tools and data: a forecaster a language model can query, or a chess coach whose advice is checked against an engine.</p>
-<p>Away from the keyboard I play chess online, which is how Chess Coach started. I have also worked as a basketball assistant coach and an academic tutor, where I learned to explain difficult things clearly.</p>
+<p>What drives me is learning: taking a new idea, turning it into a working system, then measuring honestly whether it works.</p>
+<p>That has taken me from cyberattack data in Lugano to air quality sensors in Bath, and on to language models that use real tools. When an idea fails, like the traffic graph network in my MSc thesis, I say so.</p>
+<p>I studied in Lugano (SUPSI) and Bath, and I speak French, Italian and English. Away from the screen there is chess, and I have coached basketball and tutored, which taught me to explain hard things simply.</p>
 <h3>My path</h3>
 <div class="grid">
 <div class="box"><strong>2025 to 2026</strong><br>MSc AI for Engineering and Design, University of Bath (Merit)</div>
@@ -47,26 +55,34 @@ summary{cursor:pointer;color:var(--board)}.soft{color:var(--soft)}
 <p>Python, SQL, PyTorch, TensorFlow, Hugging Face, GNNs, reinforcement learning, MCP, RAG, Ollama, vLLM, Docker, Git and Linux.</p></section>
 
 <section id="projects"><h2>Projects</h2>
-<h3>Independent projects</h3>
-<div class="grid">
-<article><h3>Chess Coach</h3><img src="https://raw.githubusercontent.com/lucchinaluca/chess_coach/HEAD/docs/media/demo.png" alt="Chess Coach report">
-<p>Stockfish finds my biggest mistakes and a language model explains the pattern.</p>
-<details><summary>How it works</summary><p>The writer can be Gemini, a local model or none. Every move the model mentions is checked against the engine’s output.</p></details>
-<a class="btn" href="https://move-mentor.streamlit.app/">Live demo</a><a class="btn ghost" href="https://github.com/lucchinaluca/chess_coach">Code</a></article>
-</div>
-<h3 style="margin-top:2rem">University projects</h3>
-<div class="grid">
-<article><h3>Air pollution forecasting</h3><p>Predicting PM2.5 in Bath 24 hours ahead (MSc thesis).</p>
-<details><summary>Results</summary><p>About 34% lower error than a seasonal-naive baseline on unseen January 2025 data. A local model queries it through MCP. A traffic graph network did not help, and I reported that.</p></details>
+<h3>University projects</h3>
+<article class="case"><h3>Forecasting air pollution in Bath (MSc thesis)</h3>
+<img src="pm25.png" alt="PM2.5 forecast against measured values" onerror="this.remove()">
+<p><b>Problem.</b> Predict PM2.5 levels 24 hours ahead from sensor, weather and traffic data.</p>
+<p><b>Approach.</b> A hybrid Transformer-LSTM tuned with Optuna, exposed to a local Qwen model through an MCP server.</p>
+<p><b>Result.</b> About 34% lower error than a seasonal-naive baseline on unseen January 2025 data.</p>
+<p><b>What failed.</b> A traffic graph network did not help. The model also skipped tools and answered from memory, until I enforced tool use and retries.</p>
 <a class="btn ghost" href="https://github.com/lucchinaluca/Pollution-forecasting-thesis-with-MCP">Code</a></article>
-<article><h3>Cyberattack classification</h3><p>Learning from about a million unlabelled honeypot events (BSc thesis).</p>
-<details><summary>Results</summary><p>0.94 accuracy and 0.77 macro F1 on six classes of the CIC-IDS 2017 benchmark. Labels transferred only partly to the real data.</p></details>
-<a class="btn ghost" href="https://github.com/lucchinaluca/Pseudo-labeling-of-cyber-attacks-thesis">Code</a></article>
-<article><h3>Blood-brain barrier prediction</h3><p>Graph neural networks (GCN, GAT, GIN) on molecular data.</p>
-<a class="btn ghost" href="https://github.com/lucchinaluca/Blood-Brain-Barrier-Final-Project-">Code</a></article>
-<article><h3>LLM-driven robot arm</h3><p>A fine-tuned LLM turns task instructions into FANUC arm trajectories.</p>
-<details><summary>How it works</summary><p>Computer vision locates targets, and reinforcement learning is trained in a MuJoCo model of the arm.</p></details></article>
-</div></section>
+<div class="grid" style="margin-top:1.5rem">
+<article><h3>Cyberattack classification</h3><p>BSc thesis on unlabelled honeypot traffic: 0.94 accuracy, 0.77 macro F1 on a six-class benchmark.</p><a href="https://github.com/lucchinaluca/Pseudo-labeling-of-cyber-attacks-thesis">Code</a></article>
+<article><h3>Blood-brain barrier</h3><p>Graph neural networks on molecular data.</p><a href="https://github.com/lucchinaluca/Blood-Brain-Barrier-Final-Project-">Code</a></article>
+<article><h3>LLM-driven robot arm</h3><p>A fine-tuned LLM turns instructions into FANUC arm trajectories.</p></article>
+</div>
+<h3 style="margin-top:2rem">Independent projects</h3>
+<article class="case"><h3>Chess Coach</h3>
+<img src="https://raw.githubusercontent.com/lucchinaluca/chess_coach/HEAD/docs/media/demo.png" alt="Chess Coach report">
+<p><b>Problem.</b> Engines show the best move, not the habits behind your mistakes.</p>
+<p><b>Approach.</b> Stockfish analyses every move, Python builds a fact sheet, and Gemini or a local model writes the report with at most one request.</p>
+<p><b>Result.</b> A working app. Moves the model mentions that are not in the engine facts get flagged.</p>
+<p><b>Limits.</b> Tactical tags are simple rules, and positional mistakes get no named reason.</p>
+<details><summary>Try a position from my own game</summary><div class="puzzle"><div><h3>Can you spot the blunder?</h3>
+<p id="say">I’m White, move 19. I played rook takes d4 (red arrow), grabbing a bishop. What did I miss?</p>
+<button class="btn" id="reveal">Show the better move</button>
+<p class="soft">From one of my own blitz games, checked with Stockfish.</p></div>
+<svg id="board" viewBox="0 0 8 8" role="img" aria-label="Position from my game before White’s 19th move"></svg></div></details>
+<a class="btn" href="https://move-mentor.streamlit.app/">Live demo</a><a class="btn ghost" href="https://github.com/lucchinaluca/chess_coach">Code</a></article>
+
+</section>
 
 <section id="contact"><h2>Let’s talk</h2>
 <p>I’m available immediately for ML engineer, data scientist and LLM/agent engineer roles. My UK Graduate visa application is in progress, and I need no sponsorship.</p>
@@ -87,5 +103,14 @@ document.querySelectorAll("header a").forEach(a=>a.getAttribute("href")===id?a.s
 addEventListener("hashchange",show);show();
 const BOOKING_URL = "https://cal.com/luca-lucchina-2957pn/15min";
 if (BOOKING_URL) { booking.hidden = false; booking.querySelector("iframe").src = BOOKING_URL; booking.querySelector("a").href = BOOKING_URL; }
+const rows="1r3rk1/ppN2pp1/3p3p/8/3bPP2/6P1/b1P3BP/1R1R3K".split("/");
+const glyph={k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
+let svg="";
+rows.forEach((row,y)=>{let x=0;for(let y2=0;y2<8;y2++)svg+=`<rect x="${y2}" y="${y}" width="1" height="1" fill="${(y2+y)%2?"#4f7f62":"#e8e4d0"}"/>`;
+for(const c of row){if(+c){x+=+c;continue}const w=c!==c.toLowerCase();
+svg+=`<text x="${x+.5}" y="${y+.8}" text-anchor="middle" font-size=".85" fill="${w?"#fff":"#111"}" stroke="${w?"#111":"#fff"}" stroke-width=".025">${glyph[c.toLowerCase()]}\uFE0E</text>`;x++}});
+const arrow=(x1,y1,x2,y2,c)=>`<defs><marker id="m${c.slice(1)}" viewBox="0 0 4 4" refX="2" refY="2" markerWidth="2.5" markerHeight="2.5" orient="auto"><path d="M0 0L4 2L0 4z" fill="${c}"/></marker></defs><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width=".18" opacity=".85" marker-end="url(#m${c.slice(1)})"/>`;
+board.innerHTML=svg+arrow(3.5,7.5,3.5,4.5,"#c0392b")+'<g id="better"></g>';
+reveal.onclick=()=>{better.innerHTML=arrow(1.5,7.5,1.5,3.5,"#1f9d4d");say.textContent="My other rook on b1 was under attack from the bishop on a2, and it was lost next move. Rook to b5 (green arrow) saves it first. The evaluation fell from about -0.6 to -3.4.";reveal.hidden=true};
 copy.onclick=()=>navigator.clipboard.writeText("lucchinaluca@gmail.com").then(()=>copy.textContent="Copied");
 </script></body></html>
